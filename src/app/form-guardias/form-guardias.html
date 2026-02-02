@@ -6,8 +6,21 @@
       <input matInput type="text" placeholder="Ingrese su nombre" formControlName="name" />
     </mat-form-field>
     <mat-form-field appearance="fill">
+      <mat-label>Mes</mat-label>
+      <mat-select formControlName="month" placeholder="¿Para que mes va a realizar la guardia?">
+        @for (option of options; track option) {
+          <mat-option [value]="option.value"> {{ option.viewValue }} </mat-option>
+        }
+      </mat-select>
+    </mat-form-field>
+    <mat-form-field appearance="fill">
       <mat-label>Nº de guardias</mat-label>
-      <input matInput type="number" placeholder="Cuantos dias de guardia haras este mes?" formControlName="numeroGuardias" />
+      <input
+        matInput
+        type="number"
+        placeholder="Cuantos dias de guardia haras este mes?"
+        formControlName="numeroGuardias"
+      />
     </mat-form-field>
     <!--     <mat-form-field formControlName="guardias">
       <mat-label>¿Qué días no puedes hacer guardia?</mat-label>

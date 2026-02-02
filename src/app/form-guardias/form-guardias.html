@@ -1,0 +1,33 @@
+<div class="page-guardias">
+  <h2>Formulario de guardias</h2>
+  <form [formGroup]="form" class="form-guardias">
+    <mat-form-field appearance="fill">
+      <mat-label>Nombre</mat-label>
+      <input matInput type="text" placeholder="Ingrese su nombre" formControlName="name" />
+    </mat-form-field>
+    <mat-form-field appearance="fill">
+      <mat-label>Nº de guardias</mat-label>
+      <input matInput type="number" placeholder="Cuantos dias de guardia haras este mes?" formControlName="numeroGuardias" />
+    </mat-form-field>
+    <!--     <mat-form-field formControlName="guardias">
+      <mat-label>¿Qué días no puedes hacer guardia?</mat-label>
+      <input matInput [matDatepicker]="picker" />
+      <mat-datepicker-toggle matIconSuffix [for]="picker"></mat-datepicker-toggle>
+      <mat-datepicker #picker></mat-datepicker>
+    </mat-form-field> -->
+    <mat-form-field appearance="fill">
+      <mat-label>Fechas excluidas</mat-label>
+      <ngx-multiple-dates
+        [matDatepicker]="picker"
+        placeholder="Excluded Dates"
+        name="excludedDates"
+        formControlName="excludedDates"
+      >
+      </ngx-multiple-dates>
+      <mat-datepicker-toggle matPrefix [for]="picker"></mat-datepicker-toggle>
+      <mat-datepicker #picker></mat-datepicker>
+    </mat-form-field>
+
+    <button matButton mat-raised-button color="primary" type="submit">Enviar</button>
+  </form>
+</div>
